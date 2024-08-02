@@ -733,8 +733,72 @@ y por ultimo configuracion de ims_subscribers:
 
 ![Screenshot from 2024-08-02 16-16-45](https://github.com/user-attachments/assets/d58a5653-9e35-4f7c-9c04-337dda8074e6)
 ![Screenshot from 2024-08-02 16-16-54](https://github.com/user-attachments/assets/0afd9743-ab2d-4fcc-afcb-0c18b58746fe)
+# 13. Adicion de los nuevos abonadas en el OsmoHLR de portainer
 
-# 13. Hemos configurado y desplegado todo lo necesario, ahora es tiempo de lanzar la estacion base 4G utilizando el ejecutable srsenb en la consola del contenedor srslte.
+```shell
+root@osmohlr:/# telnet localhost 4258
+Trying ::1...
+Trying 127.0.0.1...
+Connected to localhost.
+Escape character is '^]'.
+Welcome to the OsmoHLR VTY interface
+
+Copyright (C) 2016-2023 by Harald Welte, sysmocom s.f.m.c. GmbH
+License AGPLv3+: GNU AGPL version 3 or later <http://gnu.org/licenses/agpl-3.0.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+OsmoHLR> enable
+OsmoHLR# show subscribers all
+ID     MSISDN        IMSI              IMEI              NAM
+-----  ------------  ----------------  ----------------  -----
+1      10001         001010000010001    -------------    CSPS  
+2      10002         001010000010002    -------------    CSPS 
+ Subscribers Shown: 2
+OsmoHLR# subscriber imsi 001010000010003 create
+% Created subscriber 001010000010003
+    ID: 3
+    IMSI: 001010000010003
+    MSISDN: none
+OsmoHLR# show subscribers all                  
+ID     MSISDN        IMSI              IMEI              NAM
+-----  ------------  ----------------  ----------------  -----
+1      10001         001010000010001    -------------    CSPS  
+2      10002         001010000010002    -------------    CSPS  
+3      none          001010000010003    -------------    CSPS  
+ Subscribers Shown: 3
+OsmoHLR# subscriber imsi 001010000010003 msisdn 10003 create
+% Unknown command.
+OsmoHLR# subscriber imsi 001010000010003 update msisdn 10003
+% Updated subscriber IMSI='001010000010003' to MSISDN='10003'
+OsmoHLR# show subscribers all                               
+ID     MSISDN        IMSI              IMEI              NAM
+-----  ------------  ----------------  ----------------  -----
+1      10001         001010000010001    -------------    CSPS  
+2      10002         001010000010002    -------------    CSPS  
+3      10003         001010000010003    -------------    CSPS  
+ Subscribers Shown: 3
+OsmoHLR# subscriber imsi 001010000010004 create             
+% Created subscriber 001010000010004
+    ID: 4
+    IMSI: 001010000010004
+    MSISDN: none
+OsmoHLR# subscriber imsi 001010000010004 update msisdn 10004
+% Updated subscriber IMSI='001010000010004' to MSISDN='10004'
+OsmoHLR# show subscribers all                               
+ID     MSISDN        IMSI              IMEI              NAM
+-----  ------------  ----------------  ----------------  -----
+1      10001         001010000010001    -------------    CSPS  
+2      10002         001010000010002    -------------    CSPS  
+3      10003         001010000010003    -------------    CSPS  
+4      10004         001010000010004    -------------    CSPS  
+ Subscribers Shown: 4
+OsmoHLR# 
+OsmoHLR# 
+```
+![Screenshot from 2024-08-02 18-53-26](https://github.com/user-attachments/assets/ae0d695a-56de-472e-acd3-4192aca2f386)
+
+
+# 14. Hemos configurado y desplegado todo lo necesario, ahora es tiempo de lanzar la estacion base 4G utilizando el ejecutable srsenb en la consola del contenedor srslte.
 ![Screenshot from 2024-08-02 16-39-12](https://github.com/user-attachments/assets/ccff1c70-db36-4e33-9a15-4318b04e46de)
 
 ```shell
