@@ -328,4 +328,6 @@ WARN[0000] Found orphan containers ([pcscf mme scscf icscf sgwu sgwc upf pcrf sm
 ![Screenshot from 2024-08-02 09-04-33](https://github.com/user-attachments/assets/9abcbf67-683d-44a7-89a2-35f656686187)
 ![Screenshot from 2024-08-02 09-04-49](https://github.com/user-attachments/assets/83cdd144-7baf-4912-887d-127d0728a845)
 ![Screenshot from 2024-08-02 09-05-07](https://github.com/user-attachments/assets/f3318015-05ac-4015-a9e0-f310d3031fac)
+![Screenshot from 2024-08-02 09-11-34](https://github.com/user-attachments/assets/76d20518-3bc4-4845-a9cb-18f9b4c02cdf)
+![Screenshot from 2024-08-02 09-11-50](https://github.com/user-attachments/assets/e5115717-eb6e-4d4a-93b7-ea18618cbea1)
 
