@@ -152,8 +152,7 @@ wlp3s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
         device interrupt 18 
 ```
-En este caso DOCKER_HOST_IP=192.168.10.4
-Ahora si es tiempo de correr los siguientes comandos necesarios para correr el software de los contenedores desplegados
+En este caso DOCKER_HOST_IP=192.168.10.4. Ahora si es tiempo de correr los siguientes comandos necesarios para correr el software de los contenedores desplegados
 ```shell
 lfarizav@4g5g:~/docker_open5gs/srslte$ cd ..                                                                                                                                            
 set -a
@@ -175,8 +174,8 @@ Setting cpu: 8
 Setting cpu: 9
 Setting cpu: 10
 Setting cpu: 11
-
 ```
+
 # 8. Desplegar red celular
 Durante este proceso, se descargan imagenes desde internet para completar todas las aplicaciones necesarias en la emulacion de redes celulares 4G y 5G
 
@@ -339,7 +338,13 @@ WARN[0000] Found orphan containers ([pcscf mme scscf icscf sgwu sgwc upf pcrf sm
  ✔ Container srsenb  Started   
 ```
 # 10. Ingresar a portainer desde el navegador web
+Para ello ingresaremos en el navegador lo siguiente: 192.168.10.4:9443. 
+```shell
+El usuario=admin
+contrasena=portainer.io
+```shell
 ![image](https://github.com/user-attachments/assets/33ca46d6-63ae-4619-b6b6-3a75b75f17fe)
+
 ![Screenshot from 2024-08-02 09-04-15](https://github.com/user-attachments/assets/23aee66f-f945-4334-b3a9-d83db4b4a2bb)
 ![Screenshot from 2024-08-02 09-04-33](https://github.com/user-attachments/assets/9abcbf67-683d-44a7-89a2-35f656686187)
 ![Screenshot from 2024-08-02 09-04-49](https://github.com/user-attachments/assets/83cdd144-7baf-4912-887d-127d0728a845)
