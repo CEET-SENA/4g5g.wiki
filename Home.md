@@ -116,7 +116,7 @@ docker build --no-cache --force-rm -t docker_kamailio .
  => => naming to docker.io/library/docker_kamailio                                                                                                                                 0.0s 
 ```
 
-#6. Generacion imagen docker de los componentes del emulador srsRAN y el driver UHD de la USRP
+# 6. Generacion imagen docker de los componentes del emulador srsRAN y el driver UHD de la USRP
 
 ```shell
 lfarizav@4g5g:~/docker_open5gs/ims_base$ cd ../srslte
