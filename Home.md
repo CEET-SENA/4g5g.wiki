@@ -446,7 +446,9 @@ Hemos finalizado la configuracion de los abonados en open5GS.
 
 ![Screenshot from 2024-08-02 16-02-10](https://github.com/user-attachments/assets/0d9b7bf8-2ae1-4eab-8d63-349888265507)
 
+# 12. Ingresar al API del HSS para configurar los APNs, AUCs, Subscribers y ims_subscribers:
 
+![Screenshot from 2024-08-02 16-03-39](https://github.com/user-attachments/assets/3a51e1f8-3403-4317-af40-ea00d2e9e98e)
 
 
 
