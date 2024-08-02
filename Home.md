@@ -15,7 +15,7 @@
 # Author
 **Luis Felipe Ariza Vesga** (larizav@sena.edu.co)
 # Descripción
-El siguiente tutorial explica los pasos necesarios para realizar la instalacion del software para el despliegue de una red celular 4G o 5G utilizando software de proposito general o mediante el uso de estaciones base como Baicells. Es muy importante que el investigador dedique una maquina con al menos 30 GB de disco duro. Mejores desempenos se logran utilizando discos M.2.
+El siguiente tutorial explica los pasos necesarios para realizar la instalacion del software para el despliegue de una red celular 4G o 5G con los servicios de datos, SMS y IMS, utilizando software de proposito general o mediante el uso de estaciones base como Baicells. Es muy importante que el investigador dedique una maquina con al menos 30 GB de disco duro. Mejores desempenos se logran utilizando discos M.2.
 
 # 1. Instalacion de docker:
 ```shell
@@ -37,7 +37,7 @@ docker-compose –version
 docker-compose version 1.26.0, build d4451659
 ```
 
-# 1. Instalacion de Wireshark
+# 3. Instalacion de Wireshark
 
 ```shell
 apt update
@@ -46,9 +46,10 @@ apt install net-tools mlocate traceroute git python3 python3-pip wireshark xterm
 sudo usermod -aG wireshark $(whoami)
 
 ```
-# 1. Instalacion de 
+# 4. Generacion imagen con los componentes de open5GS  
 
 ```shell
+cd /home/lfarizav/docker_open5gs/base
 lfarizav@4g5g:~/docker_open5gs/base$ docker build --no-cache --force-rm -t docker_open5gs .
 [+] Building 175.2s (23/23) FINISHED                                                                                                                                     docker:default
  => [internal] load build definition from Dockerfile                                                                                                                               0.0s
@@ -87,9 +88,9 @@ lfarizav@4g5g:~/docker_open5gs/base$ docker build --no-cache --force-rm -t docke
  => => exporting layers                                                                                                                                                            1.3s
  => => writing image sha256:49a19d25a84fbb0942150cb996ca1630f7aac2fb2ad82b9c4c27eadaa949a196                                                                                       0.0s
  => => naming to docker.io/library/docker_open5gs                                                                                                                                  0.0s
-
 ```
-# 3.  Instalacion Kamailio IMS
+
+# 5.  Generacion imagen docker de Kamailio IMS
 
 ```shell
 lfarizav@4g5g:~/docker_open5gs/base$ cd ../ims_base
@@ -113,10 +114,9 @@ docker build --no-cache --force-rm -t docker_kamailio .
  => => exporting layers                                                                                                                                                            5.0s 
  => => writing image sha256:2a883319f8a89c4e29e9b6c8e84e4ca1c2d50129cc6eb9d5dbb5da7e1b029c09                                                                                       0.0s 
  => => naming to docker.io/library/docker_kamailio                                                                                                                                 0.0s 
-
 ```
 
-#2. Instalacion de srsRAN
+#6. Generacion imagen docker de los componentes del emulador srsRAN y el driver UHD de la USRP
 
 ```shell
 lfarizav@4g5g:~/docker_open5gs/ims_base$ cd ../srslte
@@ -138,7 +138,21 @@ docker build --no-cache --force-rm -t docker_srslte .
  => => naming to docker.io/library/docker_srslte                                                                                                                                   0.0s 
 
 ```
-# 3. Variables de entorno
+# 7. Correr las variables de entorno almacenadas en .env y habilitar caracteristicas para emulacion de red celular
+Recuerde primero abrir el archivo .env y cambiar la DOCKER_HOST_IP=xxx.xxx.xxx.xxx.
+En mi maquina reviso cual IP esta asignada al HOST de DOCKER:
+```shell
+wlp3s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.10.4  netmask 255.255.255.0  broadcast 192.168.10.255
+        inet6 fe80::8bd7:89a1:e72d:4f9a  prefixlen 64  scopeid 0x20<link>
+        ether 6c:40:08:bc:ed:02  txqueuelen 1000  (Ethernet)
+        RX packets 23444  bytes 22786656 (22.7 MB)
+        RX errors 0  dropped 0  overruns 0  frame 237
+        TX packets 11428  bytes 3557088 (3.5 MB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+        device interrupt 18 
+```
+En este caso DOCKER_HOST_IP=192.168.10.4
 
 ```shell
 lfarizav@4g5g:~/docker_open5gs/srslte$ cd ..                                                                                                                                            
@@ -163,7 +177,8 @@ Setting cpu: 10
 Setting cpu: 11
 
 ```
-# 4. Desplegar red
+# 8. Desplegar red celular
+Durante este proceso, se descargan imagenes desde internet para completar todas las aplicaciones necesarias en la emulacion de redes celulares 4G y 5G
 
 ```shell
 lfarizav@4g5g:~/docker_open5gs$ docker compose -f 4g-volte-deploy.yaml up -d
@@ -312,9 +327,9 @@ WARN[0000] /home/lfarizav/docker_open5gs/4g-volte-deploy.yaml: the attribute `ve
  ✔ Container scscf                 Started                                                                                                                                         1.2s 
  ✔ Container mme                   Started                                                                                                                                         1.4s 
  ✔ Container pcscf                 Started  
-
 ```
-# 4 Desplegar srsRAN
+
+# 9 Desplegar los contenedores de srsRAN
 ```shell
 lfarizav@4g5g:~/docker_open5gs$ docker compose -f srsenb.yaml up -d
 WARN[0000] /home/lfarizav/docker_open5gs/srsenb.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
@@ -323,6 +338,7 @@ WARN[0000] Found orphan containers ([pcscf mme scscf icscf sgwu sgwc upf pcrf sm
 [+] Running 1/1
  ✔ Container srsenb  Started   
 ```
+# 10. Ingresar a portainer desde el navegador web
 ![image](https://github.com/user-attachments/assets/33ca46d6-63ae-4619-b6b6-3a75b75f17fe)
 ![Screenshot from 2024-08-02 09-04-15](https://github.com/user-attachments/assets/23aee66f-f945-4334-b3a9-d83db4b4a2bb)
 ![Screenshot from 2024-08-02 09-04-33](https://github.com/user-attachments/assets/9abcbf67-683d-44a7-89a2-35f656686187)
