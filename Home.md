@@ -15,3 +15,248 @@
 # Author
 **Luis Felipe Ariza Vesga** (larizav@sena.edu.co)
 # Descripción
+
+# 1. Instalacion de 
+
+lfarizav@4g5g:~/docker_open5gs/base$ docker build --no-cache --force-rm -t docker_open5gs .
+[+] Building 175.2s (23/23) FINISHED                                                                                                                                     docker:default
+ => [internal] load build definition from Dockerfile                                                                                                                               0.0s
+ => => transferring dockerfile: 4.47kB                                                                                                                                             0.0s
+ => WARN: FromAsCasing: 'as' and 'FROM' keywords' casing do not match (line 27)                                                                                                    0.0s
+ => [internal] load metadata for docker.io/library/ubuntu:focal                                                                                                                    1.5s
+ => [internal] load .dockerignore                                                                                                                                                  0.0s
+ => => transferring context: 2B                                                                                                                                                    0.0s
+ => [internal] load build context                                                                                                                                                  0.0s
+ => => transferring context: 4.59kB                                                                                                                                                0.0s
+ => [builder 1/6] FROM docker.io/library/ubuntu:focal@sha256:0b897358ff6624825fb50d20ffb605ab0eaea77ced0adb8c6a4b756513dec6fc                                                      3.6s
+ => => resolve docker.io/library/ubuntu:focal@sha256:0b897358ff6624825fb50d20ffb605ab0eaea77ced0adb8c6a4b756513dec6fc                                                              0.0s
+ => => sha256:0b897358ff6624825fb50d20ffb605ab0eaea77ced0adb8c6a4b756513dec6fc 1.13kB / 1.13kB                                                                                     0.0s
+ => => sha256:d86db849e59626d94f768c679aba441163c996caf7a3426f44924d0239ffe03f 424B / 424B                                                                                         0.0s
+ => => sha256:5f5250218d28ad6612bf653eced407165dd6475a4daf9210b299fed991e172e9 2.30kB / 2.30kB                                                                                     0.0s
+ => => sha256:9ea8908f47652b59b8055316d9c0e16b365e2b5cee15d3efcb79e2957e3e7cad 27.51MB / 27.51MB                                                                                   2.9s
+ => => extracting sha256:9ea8908f47652b59b8055316d9c0e16b365e2b5cee15d3efcb79e2957e3e7cad                                                                                          0.5s
+ => [stage-1  2/13] RUN apt-get update &&     apt-get install -y --no-install-recommends         curl         ca-certificates         libssl-dev         libyaml-dev         lib  35.5s
+ => [builder 2/6] RUN apt-get update &&     apt-get install -y --no-install-recommends         python3-pip         python3-setuptools         python3-wheel         ninja-build   48.6s
+ => [stage-1  3/13] RUN pip3 install click                                                                                                                                         1.2s
+ => [stage-1  4/13] RUN mkdir -p /etc/apt/keyrings                                                                                                                                 0.1s
+ => [stage-1  5/13] RUN curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg &&     NODE_MAJOR=20 &&     ech  11.7s
+ => [builder 3/6] RUN mkdir -p /etc/apt/keyrings                                                                                                                                   0.2s
+ => [stage-1  6/13] RUN update-ca-certificates                                                                                                                                     0.7s
+ => [builder 4/6] RUN curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg &&     NODE_MAJOR=20 &&     echo "  9.9s 
+ => [builder 5/6] RUN git clone --recursive https://github.com/open5gs/open5gs && cd open5gs &&     git checkout 322719f3e729aafacf531e85552d7a977fff3e2a && meson build --prefi  84.9s 
+ => [builder 6/6] RUN cd open5gs/webui && npm ci                                                                                                                                  21.5s 
+ => [stage-1  7/13] COPY --from=builder /open5gs/install/bin /open5gs/install/bin                                                                                                  0.1s 
+ => [stage-1  8/13] COPY --from=builder /open5gs/install/etc /open5gs/install/etc                                                                                                  0.0s 
+ => [stage-1  9/13] COPY --from=builder /open5gs/install/include /open5gs/install/include                                                                                          0.0s 
+ => [stage-1 10/13] COPY --from=builder /open5gs/install/lib /open5gs/install/lib                                                                                                  0.3s 
+ => [stage-1 11/13] COPY --from=builder /open5gs/webui /open5gs/webui                                                                                                              2.4s 
+ => [stage-1 12/13] WORKDIR open5gs                                                                                                                                                0.0s 
+ => [stage-1 13/13] COPY open5gs_init.sh /                                                                                                                                         0.0s 
+ => exporting to image                                                                                                                                                             1.3s
+ => => exporting layers                                                                                                                                                            1.3s
+ => => writing image sha256:49a19d25a84fbb0942150cb996ca1630f7aac2fb2ad82b9c4c27eadaa949a196                                                                                       0.0s
+ => => naming to docker.io/library/docker_open5gs                                                                                                                                  0.0s
+lfarizav@4g5g:~/docker_open5gs/base$ cd ../ims_base
+docker build --no-cache --force-rm -t docker_kamailio .
+[+] Building 164.1s (12/12) FINISHED                                                                                                                                     docker:default
+ => [internal] load build definition from Dockerfile                                                                                                                               0.0s
+ => => transferring dockerfile: 2.42kB                                                                                                                                             0.0s
+ => [internal] load metadata for docker.io/library/ubuntu:focal                                                                                                                    0.4s
+ => [internal] load .dockerignore                                                                                                                                                  0.0s
+ => => transferring context: 2B                                                                                                                                                    0.0s
+ => CACHED [1/7] FROM docker.io/library/ubuntu:focal@sha256:0b897358ff6624825fb50d20ffb605ab0eaea77ced0adb8c6a4b756513dec6fc                                                       0.0s
+ => [internal] load build context                                                                                                                                                  0.0s
+ => => transferring context: 4.72kB                                                                                                                                                0.0s
+ => [2/7] RUN apt-get update &&  apt-get -y install mysql-server tcpdump screen tmux ntp ntpdate git-core dkms      gcc flex bison libmysqlclient-dev make libssl-dev libcurl4-o  67.7s
+ => [3/7] RUN mkdir -p /usr/local/src/ && cd /usr/local/src/ &&  git clone https://github.com/kamailio/kamailio &&  cd kamailio && git checkout 0da3eb3f94c087b272ebbe19c42fd933  16.2s 
+ => [4/7] RUN cd /usr/local/src/kamailio && make cfg                                                                                                                               0.2s 
+ => [5/7] COPY modules.lst /usr/local/src/kamailio/src                                                                                                                             0.0s 
+ => [6/7] RUN cd /usr/local/src/kamailio &&  make -j`nproc` Q=0 all | tee make_all.txt &&  make install | tee make_install.txt &&  ldconfig                                       74.5s 
+ => [7/7] COPY kamailio_init.sh /                                                                                                                                                  0.0s 
+ => exporting to image                                                                                                                                                             5.1s 
+ => => exporting layers                                                                                                                                                            5.0s 
+ => => writing image sha256:2a883319f8a89c4e29e9b6c8e84e4ca1c2d50129cc6eb9d5dbb5da7e1b029c09                                                                                       0.0s 
+ => => naming to docker.io/library/docker_kamailio                                                                                                                                 0.0s 
+lfarizav@4g5g:~/docker_open5gs/ims_base$ cd ../srslte
+docker build --no-cache --force-rm -t docker_srslte .
+[+] Building 459.6s (9/9) FINISHED                                                                                                                                       docker:default
+ => [internal] load build definition from Dockerfile                                                                                                                               0.0s
+ => => transferring dockerfile: 2.67kB                                                                                                                                             0.0s
+ => [internal] load metadata for docker.io/library/ubuntu:focal                                                                                                                    0.7s
+ => [internal] load .dockerignore                                                                                                                                                  0.0s
+ => => transferring context: 2B                                                                                                                                                    0.0s
+ => CACHED [1/5] FROM docker.io/library/ubuntu:focal@sha256:0b897358ff6624825fb50d20ffb605ab0eaea77ced0adb8c6a4b756513dec6fc                                                       0.0s
+ => [2/5] RUN apt-get update &&     apt-get -y install cmake libfftw3-dev libmbedtls-dev libboost-program-options-dev libconfig++-dev libsctp-dev git     libzmq3-dev libboost-  145.4s
+ => [3/5] RUN add-apt-repository ppa:ettusresearch/uhd &&     apt update && apt -y install libuhd-dev uhd-host &&     uhd_images_downloader                                       88.2s 
+ => [4/5] RUN git clone https://github.com/srsran/srsRAN_4G.git &&     cd srsRAN_4G &&     git checkout 4eb990c9c6ad9b0af943bba71d0f8355b3ebb259 &&     mkdir build && cd build  219.1s 
+ => [5/5] RUN cd srsRAN_4G/build && srsran_install_configs.sh service                                                                                                              0.2s 
+ => exporting to image                                                                                                                                                             5.9s 
+ => => exporting layers                                                                                                                                                            5.9s 
+ => => writing image sha256:dfc3dc0bf76f30a913609bf048c3810e7533cdbfabd6b5d97d81a522e01d84fc                                                                                       0.0s 
+ => => naming to docker.io/library/docker_srslte                                                                                                                                   0.0s 
+lfarizav@4g5g:~/docker_open5gs/srslte$ cd ..                                                                                                                                            
+set -a
+source .env
+sudo ufw disable
+sudo sysctl -w net.ipv4.ip_forward=1
+sudo cpupower frequency-set -g performance
+Firewall stopped and disabled on system startup
+net.ipv4.ip_forward = 1
+Setting cpu: 0
+Setting cpu: 1
+Setting cpu: 2
+Setting cpu: 3
+Setting cpu: 4
+Setting cpu: 5
+Setting cpu: 6
+Setting cpu: 7
+Setting cpu: 8
+Setting cpu: 9
+Setting cpu: 10
+Setting cpu: 11
+lfarizav@4g5g:~/docker_open5gs$ docker compose -f 4g-volte-deploy.yaml up -d
+WARN[0000] /home/lfarizav/docker_open5gs/4g-volte-deploy.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+[+] Running 28/28
+ ✔ portainer Pulled                                                                                                                                                               11.1s 
+   ✔ 57654d40e0a5 Pull complete                                                                                                                                                    0.7s 
+   ✔ 1f476acfabd6 Pull complete                                                                                                                                                    0.7s 
+   ✔ c85750167d06 Pull complete                                                                                                                                                    2.6s 
+   ✔ ba7a906d199d Pull complete                                                                                                                                                    5.5s 
+   ✔ 41c0795d4a04 Pull complete                                                                                                                                                    6.0s 
+   ✔ 2c750c4fe552 Pull complete                                                                                                                                                    6.8s 
+   ✔ d3c7a22f06d6 Pull complete                                                                                                                                                    6.8s 
+   ✔ 7dc7ca1784ce Pull complete                                                                                                                                                    9.0s 
+   ✔ 7b1a8eb9a5c0 Pull complete                                                                                                                                                    9.5s 
+   ✔ 25db273f41ea Pull complete                                                                                                                                                    9.5s 
+   ✔ 4f4fb700ef54 Pull complete                                                                                                                                                    9.5s 
+ ! osmohlr Warning          pull access denied for docker_osmohlr, repository does not exist or may require 'docker login': denied: requested access to the re...                  1.2s 
+ ! metrics Warning          pull access denied for docker_metrics, repository does not exist or may require 'docker login': denied: requested access to the re...                  1.2s 
+ ! pyhss Warning            pull access denied for docker_pyhss, repository does not exist or may require 'docker login': denied: requested access to the resour...                1.2s 
+ ! mysql Warning            pull access denied for docker_mysql, repository does not exist or may require 'docker login': denied: requested access to the resour...                1.2s 
+ ✔ mongo Pulled                                                                                                                                                                   36.9s 
+   ✔ 3713021b0277 Pull complete                                                                                                                                                   13.2s 
+   ✔ d530feffd030 Pull complete                                                                                                                                                   13.2s 
+   ✔ 33eb4d8e3c2b Pull complete                                                                                                                                                   13.3s 
+   ✔ 5f6b6ddebd98 Pull complete                                                                                                                                                   13.3s 
+   ✔ bdf2f11848eb Pull complete                                                                                                                                                   13.3s 
+   ✔ 6c38c0548d3d Pull complete                                                                                                                                                   13.3s 
+   ✔ ad44eb05f95c Pull complete                                                                                                                                                   35.3s 
+   ✔ 8a906a03f233 Pull complete                                                                                                                                                   35.3s 
+ ! rtpengine Warning        pull access denied for docker_rtpengine, repository does not exist or may require 'docker login': denied: requested access to th...                    1.2s 
+ ! dns Warning              pull access denied for docker_dns, repository does not exist or may require 'docker login': denied: requested access to the resource i...              1.2s 
+ ! osmomsc Warning          pull access denied for docker_osmomsc, repository does not exist or may require 'docker login': denied: requested access to the re...                  1.2s 
+[+] Building 218.6s (49/49) FINISHED                                                                                                                                     docker:default
+ => [metrics internal] load build definition from Dockerfile                                                                                                                       0.0s
+ => => transferring dockerfile: 1.84kB                                                                                                                                             0.0s
+ => [mysql internal] load build definition from Dockerfile                                                                                                                         0.0s
+ => => transferring dockerfile: 1.68kB                                                                                                                                             0.0s
+ => [dns internal] load build definition from Dockerfile                                                                                                                           0.0s
+ => => transferring dockerfile: 1.70kB                                                                                                                                             0.0s
+ => [osmohlr internal] load build definition from Dockerfile                                                                                                                       0.0s
+ => => transferring dockerfile: 2.09kB                                                                                                                                             0.0s
+ => [rtpengine internal] load build definition from Dockerfile                                                                                                                     0.0s
+ => => transferring dockerfile: 2.65kB                                                                                                                                             0.0s
+ => [pyhss internal] load metadata for docker.io/library/ubuntu:focal                                                                                                              1.0s
+ => [osmomsc internal] load metadata for docker.io/library/debian:bullseye                                                                                                         1.8s
+ => [mysql internal] load .dockerignore                                                                                                                                            0.0s
+ => => transferring context: 2B                                                                                                                                                    0.0s
+ => [dns internal] load .dockerignore                                                                                                                                              0.0s
+ => => transferring context: 2B                                                                                                                                                    0.0s
+ => [rtpengine internal] load .dockerignore                                                                                                                                        0.0s
+ => => transferring context: 2B                                                                                                                                                    0.0s
+ => [metrics internal] load .dockerignore                                                                                                                                          0.0s
+ => => transferring context: 2B                                                                                                                                                    0.0s
+ => CACHED [pyhss 1/3] FROM docker.io/library/ubuntu:focal@sha256:0b897358ff6624825fb50d20ffb605ab0eaea77ced0adb8c6a4b756513dec6fc                                                 0.0s
+ => [rtpengine 2/3] RUN apt-get update &&  apt-get -y install git vim tmux dpkg-dev debhelper libxtables-dev default-libmysqlclient-dev gperf libavcodec-dev libavfilter-dev li  112.1s
+ => [mysql internal] load build context                                                                                                                                            0.0s
+ => => transferring context: 2.44kB                                                                                                                                                0.0s
+ => [mysql 2/5] RUN apt-get update &&     apt-get -y install mysql-server ca-certificates                                                                                         48.6s
+ => [dns 2/2] RUN apt-get update &&  apt-get -y install tcpdump screen tmux ntp ntpdate iproute2 net-tools      iputils-ping bind9                                                36.6s
+ => [metrics 2/2] RUN apt-get update &&     apt-get install -y wget &&     wget -q https://github.com/prometheus/prometheus/releases/download/v2.40.2/prometheus-2.40.2.linux-$(  39.4s
+ => [osmohlr internal] load .dockerignore                                                                                                                                          0.0s
+ => => transferring context: 2B                                                                                                                                                    0.0s
+ => [osmomsc 1/3] FROM docker.io/library/debian:bullseye@sha256:7aef2e7d061743fdb57973dac3ddbceb0b0912746ca7e0ee7535016c38286561                                                  17.9s
+ => => resolve docker.io/library/debian:bullseye@sha256:7aef2e7d061743fdb57973dac3ddbceb0b0912746ca7e0ee7535016c38286561                                                           0.0s
+ => => sha256:7aef2e7d061743fdb57973dac3ddbceb0b0912746ca7e0ee7535016c38286561 1.85kB / 1.85kB                                                                                     0.0s
+ => => sha256:907e428c7d1dd4e3a2458d22da8193e69878d3a23761d12ef9cd1a1238214798 529B / 529B                                                                                         0.0s
+ => => sha256:91a3af22c9b3512c42a130ebbe374c10082d45a3ce562164be41dcce0642cac8 1.46kB / 1.46kB                                                                                     0.0s
+ => => sha256:73226dab8db5240a2ddbdbe2fb1f0949a911563a62a3d5de3c8669ae708e88de 55.08MB / 55.08MB                                                                                  16.5s
+ => => extracting sha256:73226dab8db5240a2ddbdbe2fb1f0949a911563a62a3d5de3c8669ae708e88de                                                                                          1.3s 
+ => CACHED [osmomsc 2/3] RUN apt-get update &&     apt-get -y install wget gnupg telnet                                                                                           14.5s 
+ => [osmohlr 3/3] RUN wget https://downloads.osmocom.org/packages/osmocom:/latest/Debian_11/Release.key &&     mv Release.key /etc/apt/trusted.gpg.d/osmocom-latest.asc &&     e  10.9s 
+ => [dns] exporting to image                                                                                                                                                       0.8s 
+ => => exporting layers                                                                                                                                                            0.8s 
+ => => writing image sha256:ad17c8d739dfc5bb42f25ec81364a13718f65dc5fe23d6961e817811fb5b1d83                                                                                       0.0s 
+ => => naming to docker.io/library/docker_dns                                                                                                                                      0.0s
+ => [dns] resolving provenance for metadata file                                                                                                                                   0.0s
+ => [metrics] exporting to image                                                                                                                                                   1.1s
+ => => exporting layers                                                                                                                                                            1.1s
+ => => writing image sha256:b452aafa5eaefa742cfff45e9a1825e57fba9b851396eaf86e9ac515b3c9bb18                                                                                       0.0s
+ => => naming to docker.io/library/docker_metrics                                                                                                                                  0.0s
+ => [metrics] resolving provenance for metadata file                                                                                                                               0.0s
+ => [osmohlr] exporting to image                                                                                                                                                   0.2s
+ => => exporting layers                                                                                                                                                            0.2s
+ => => writing image sha256:99faf50bc0d741b8050039d38741aef3db4964c4681896d3e7fd31ae31ed2b44                                                                                       0.0s
+ => => naming to docker.io/library/docker_osmohlr                                                                                                                                  0.0s
+ => [osmohlr] resolving provenance for metadata file                                                                                                                               0.0s
+ => [osmomsc internal] load build definition from Dockerfile                                                                                                                       0.0s
+ => => transferring dockerfile: 2.13kB                                                                                                                                             0.0s
+ => [osmomsc internal] load .dockerignore                                                                                                                                          0.0s
+ => => transferring context: 2B                                                                                                                                                    0.0s
+ => [osmomsc 3/3] RUN wget https://downloads.osmocom.org/packages/osmocom:/latest/Debian_11/Release.key &&     mv Release.key /etc/apt/trusted.gpg.d/osmocom-latest.asc &&     e  13.7s
+ => [mysql 3/5] ADD mysql_init.sh /mysql_init.sh                                                                                                                                   0.0s
+ => [mysql 4/5] RUN chmod 755 /mysql_init.sh                                                                                                                                       0.1s
+ => [mysql 5/5] RUN /etc/init.d/mysql stop                                                                                                                                         0.2s
+ => [mysql] exporting to image                                                                                                                                                     2.4s
+ => => exporting layers                                                                                                                                                            2.4s
+ => => writing image sha256:7195059d0a189bc936ecf013b38355fb5eb3f4e24cb8d27b88df5cf1da57529a                                                                                       0.0s
+ => => naming to docker.io/library/docker_mysql                                                                                                                                    0.0s
+ => [mysql] resolving provenance for metadata file                                                                                                                                 0.0s
+ => [pyhss internal] load build definition from Dockerfile                                                                                                                         0.0s
+ => => transferring dockerfile: 2.10kB                                                                                                                                             0.0s
+ => [pyhss internal] load .dockerignore                                                                                                                                            0.0s
+ => => transferring context: 2B                                                                                                                                                    0.0s
+ => [pyhss 2/6] RUN apt-get update &&     apt-get install -y --no-install-recommends         python3-pip         python3-dev         python3-setuptools         python3-wheel     53.2s
+ => [osmomsc] exporting to image                                                                                                                                                   0.1s
+ => => exporting layers                                                                                                                                                            0.1s
+ => => writing image sha256:3a405065609cbf79e5c64c6e76c51b6f92afe9db0966598cc43e107533afaeb1                                                                                       0.0s
+ => => naming to docker.io/library/docker_osmomsc                                                                                                                                  0.0s
+ => [osmomsc] resolving provenance for metadata file                                                                                                                               0.0s
+ => [pyhss 3/6] RUN git clone https://github.com/nickvsnetworking/pyhss &&     cd pyhss && git checkout fa059d56330f6e565a9b546d5a9ed4071c2c9ab6                                   2.0s
+ => [pyhss 4/6] RUN cd pyhss && pip3 install -r requirements.txt                                                                                                                  20.9s
+ => [rtpengine 3/3] RUN git clone https://github.com/sipwise/rtpengine &&  cd rtpengine && git checkout mr9.4.1 && dpkg-checkbuilddeps &&  dpkg-buildpackage -b -uc -us && cd .  101.3s
+ => [pyhss 5/6] RUN mkdir -p /pyhss/log/                                                                                                                                           0.1s
+ => [pyhss 6/6] WORKDIR pyhss                                                                                                                                                      0.0s
+ => [pyhss] exporting to image                                                                                                                                                     3.3s
+ => => exporting layers                                                                                                                                                            3.3s
+ => => writing image sha256:465c0177d8220d73a09f59e5e5d6e290bb12f94fd0a488e0341f1903667f570f                                                                                       0.0s
+ => => naming to docker.io/library/docker_pyhss                                                                                                                                    0.0s
+ => [pyhss] resolving provenance for metadata file                                                                                                                                 0.0s
+ => [rtpengine] exporting to image                                                                                                                                                 4.5s
+ => => exporting layers                                                                                                                                                            4.5s
+ => => writing image sha256:ddd6ea5b10ebaa79b339dcd84835e24a141382efea23ee10b4785aca9d3b3180                                                                                       0.0s
+ => => naming to docker.io/library/docker_rtpengine                                                                                                                                0.0s
+ => [rtpengine] resolving provenance for metadata file                                                                                                                             0.0s
+[+] Running 22/22
+ ✔ Network docker_open5gs_default  Created                                                                                                                                         0.1s 
+ ✔ Container mysql                 Started                                                                                                                                         0.5s 
+ ✔ Container dns                   Started                                                                                                                                         0.4s 
+ ✔ Container mongo                 Started                                                                                                                                         0.6s 
+ ✔ Container portainer             Started                                                                                                                                         0.7s 
+ ✔ Container metrics               Started                                                                                                                                         0.7s 
+ ✔ Container rtpengine             Started                                                                                                                                         0.6s 
+ ✔ Container smf                   Started                                                                                                                                         0.5s 
+ ✔ Container osmohlr               Started                                                                                                                                         0.5s 
+ ✔ Container smsc                  Started                                                                                                                                         0.7s 
+ ✔ Container pyhss                 Started                                                                                                                                         0.8s 
+ ✔ Container osmomsc               Started                                                                                                                                         1.0s 
+ ✔ Container hss                   Started                                                                                                                                         1.0s 
+ ✔ Container pcrf                  Started                                                                                                                                         0.9s 
+ ✔ Container webui                 Started                                                                                                                                         1.0s 
+ ✔ Container upf                   Started                                                                                                                                         0.9s 
+ ✔ Container sgwc                  Started                                                                                                                                         1.2s 
+ ✔ Container sgwu                  Started                                                                                                                                         1.2s 
+ ✔ Container icscf                 Started                                                                                                                                         1.1s 
+ ✔ Container scscf                 Started                                                                                                                                         1.2s 
+ ✔ Container mme                   Started                                                                                                                                         1.4s 
+ ✔ Container pcscf                 Started  
