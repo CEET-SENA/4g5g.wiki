@@ -15,7 +15,37 @@
 # Author
 **Luis Felipe Ariza Vesga** (larizav@sena.edu.co)
 # Descripción
+# 1. Instalacion de docker
 
+```shell
+1. Instalar docker:
+sudo apt update
+sudo apt install apt-transport-https ca-certificates curl software-properties-common -y
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable" -y
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+sudo apt update
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+```
+# 1. Instalacion de docker compose
+
+```shell
+sudo curl -L "https://github.com/docker/compose/releases/download/1.26.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+docker-compose –version
+docker-compose version 1.26.0, build d4451659
+```
+
+# 1. Instalacion de Wireshark
+
+```shell
+apt update
+apt upgrade
+apt install net-tools mlocate traceroute git python3 python3-pip wireshark xterm -y
+sudo usermod -aG wireshark $(whoami)
+
+```
 # 1. Instalacion de 
 
 ```shell
@@ -284,3 +314,13 @@ WARN[0000] /home/lfarizav/docker_open5gs/4g-volte-deploy.yaml: the attribute `ve
  ✔ Container pcscf                 Started  
 
 ```
+# 4 Desplegar srsRAN
+```shell
+lfarizav@4g5g:~/docker_open5gs$ docker compose -f srsenb.yaml up -d
+WARN[0000] /home/lfarizav/docker_open5gs/srsenb.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+WARN[0000] networks.default: external.name is deprecated. Please set name and external: true 
+WARN[0000] Found orphan containers ([pcscf mme scscf icscf sgwu sgwc upf pcrf smsc webui hss pyhss osmomsc mongo portainer mysql osmohlr smf metrics rtpengine dns]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up. 
+[+] Running 1/1
+ ✔ Container srsenb  Started   
+```
+![image](https://github.com/user-attachments/assets/33ca46d6-63ae-4619-b6b6-3a75b75f17fe)
