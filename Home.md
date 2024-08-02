@@ -427,5 +427,9 @@ Oprimimos el botol + para empezar a configurar nuestro primer abonado
 
 ![Screenshot from 2024-08-02 09-14-14](https://github.com/user-attachments/assets/815fa66a-4b3f-43d2-9ab3-42dcafbbdaef)
 
+El menu que se despliega es el siguiente
+
 ![Screenshot from 2024-08-02 09-14-26](https://github.com/user-attachments/assets/0e53b496-0a87-460b-b9e9-f955855c8216)
+
+
 
