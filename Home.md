@@ -431,6 +431,7 @@ El menu que se despliega es el siguiente
 
 ![Screenshot from 2024-08-02 09-14-26](https://github.com/user-attachments/assets/0e53b496-0a87-460b-b9e9-f955855c8216)
 
+A continuacion se muestra la informacion que debe tener el primer abonado. Los siguientes abonados seran similares:
 
 ![Screenshot from 2024-08-02 15-58-09](https://github.com/user-attachments/assets/a9a70ca0-3711-4d5d-86e5-8953beab84d0)
 ![Screenshot from 2024-08-02 15-58-27](https://github.com/user-attachments/assets/e58f7b4e-44dd-4337-a32c-e09611ae6126)
@@ -440,4 +441,12 @@ El menu que se despliega es el siguiente
 ![Screenshot from 2024-08-02 15-59-25](https://github.com/user-attachments/assets/63f546d4-5c9a-4a71-8fed-2aa734693849)
 ![Screenshot from 2024-08-02 15-59-35](https://github.com/user-attachments/assets/7abeb3ef-4d7b-48e3-bace-a9483d7c282f)
 ![Screenshot from 2024-08-02 16-00-01](https://github.com/user-attachments/assets/6d8cb6c7-5ab5-4746-903a-0d18f874220b)
+
+Hemos finalizado la configuracion de los abonados en open5GS.
+
+![Screenshot from 2024-08-02 16-02-10](https://github.com/user-attachments/assets/0d9b7bf8-2ae1-4eab-8d63-349888265507)
+
+
+
+
 
