@@ -324,3 +324,5 @@ WARN[0000] Found orphan containers ([pcscf mme scscf icscf sgwu sgwc upf pcrf sm
  ✔ Container srsenb  Started   
 ```
 ![image](https://github.com/user-attachments/assets/33ca46d6-63ae-4619-b6b6-3a75b75f17fe)
+![Screenshot from 2024-08-02 09-04-15](https://github.com/user-attachments/assets/23aee66f-f945-4334-b3a9-d83db4b4a2bb)
+
