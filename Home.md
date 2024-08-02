@@ -735,4 +735,58 @@ y por ultimo configuracion de ims_subscribers:
 ![Screenshot from 2024-08-02 16-16-54](https://github.com/user-attachments/assets/0afd9743-ab2d-4fcc-afcb-0c18b58746fe)
 
 # 13. Hemos configurado y desplegado todo lo necesario, ahora es tiempo de lanzar la estacion base 4G utilizando el ejecutable srsenb en la consola del contenedor srslte.
+![Screenshot from 2024-08-02 16-39-12](https://github.com/user-attachments/assets/ccff1c70-db36-4e33-9a15-4318b04e46de)
+
+```shell
+root@srsenb:/# srsenb
+Active RF plugins: libsrsran_rf_uhd.so libsrsran_rf_zmq.so
+Inactive RF plugins: 
+---  Software Radio Systems LTE eNodeB  ---
+
+Couldn't open , trying /root/.config/srsran/enb.conf
+Couldn't open /root/.config/srsran/enb.conf either, trying /etc/srsran/enb.conf
+Reading configuration file /etc/srsran/enb.conf...
+WARNING: cpu0 scaling governor is not set to performance mode. Realtime processing could be compromised. Consider setting it to performance mode before running the application.
+
+Built in Release mode using commit 4eb990c9c on branch HEAD.
+
+Opening 1 channels in RF device=default with args=default
+Supported RF device list: UHD zmq file
+Trying to open RF device 'UHD'
+[INFO] [UHD] linux; GNU C++ version 9.4.0; Boost_107100; UHD_4.7.0.0-0ubuntu1~focal1
+[INFO] [LOGGING] Fastpath logging disabled at runtime.
+Opening USRP channels=1, args: type=b200,master_clock_rate=23.04e6
+[INFO] [UHD RF] RF UHD Generic instance constructed
+[INFO] [B200] Detected Device: B200mini
+[INFO] [B200] Operating over USB 3.
+[INFO] [B200] Initialize CODEC control...
+[INFO] [B200] Initialize Radio control...
+[INFO] [B200] Performing register loopback test... 
+[INFO] [B200] Register loopback test passed
+[INFO] [B200] Asking for clock rate 23.040000 MHz... 
+[INFO] [B200] Actually got clock rate 23.040000 MHz.
+RF device 'UHD' successfully opened
+
+==== eNodeB started ===
+Type <t> to view trace
+Setting frequency: DL=881.5 Mhz, UL=836.5 MHz for cc_idx=0 nof_prb=50
+RACH:  tti=8531, cc=0, pci=1, preamble=41, offset=3, temp_crnti=0x46
+User 0x46 connected
+User 0x46 connected
+RACH:  tti=1771, cc=0, pci=1, preamble=30, offset=0, temp_crnti=0x47
+Disconnecting rnti=0x47.
+RACH:  tti=4061, cc=0, pci=1, preamble=5, offset=3, temp_crnti=0x48
+User 0x48 requesting RRC Reestablishment as 0x46. Cause: otherFailure
+Disconnecting rnti=0x46.
+User 0x48 connected
+RACH:  tti=5071, cc=0, pci=1, preamble=14, offset=21, temp_crnti=0x49
+RACH:  tti=5091, cc=0, pci=1, preamble=14, offset=40, temp_crnti=0x4a
+Disconnecting rnti=0x49.
+Disconnecting rnti=0x4a.
+RACH:  tti=5181, cc=0, pci=1, preamble=3, offset=3, temp_crnti=0x4b
+User 0x4b requesting RRC Reestablishment as 0x48. Cause: otherFailure
+Disconnecting rnti=0x48.
+User 0x4b connected
+User 0x4b connected
+```
 
