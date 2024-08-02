@@ -344,10 +344,17 @@ Usuario=admin
 Contrasena=portainer.io
 ```
 ![image](https://github.com/user-attachments/assets/33ca46d6-63ae-4619-b6b6-3a75b75f17fe)
-Luego revisaremos las imagenes
+
+Luego damos click en live connect,
 ![Screenshot from 2024-08-02 09-04-15](https://github.com/user-attachments/assets/23aee66f-f945-4334-b3a9-d83db4b4a2bb)
+
+Revisamos las imagenes.
 ![Screenshot from 2024-08-02 09-04-33](https://github.com/user-attachments/assets/9abcbf67-683d-44a7-89a2-35f656686187)
+
+Revisamos los contenedores
 ![Screenshot from 2024-08-02 09-04-49](https://github.com/user-attachments/assets/83cdd144-7baf-4912-887d-127d0728a845)
+
+
 ![Screenshot from 2024-08-02 09-05-07](https://github.com/user-attachments/assets/f3318015-05ac-4015-a9e0-f310d3031fac)
 ![Screenshot from 2024-08-02 09-11-34](https://github.com/user-attachments/assets/76d20518-3bc4-4845-a9cb-18f9b4c02cdf)
 ![Screenshot from 2024-08-02 09-11-50](https://github.com/user-attachments/assets/e5115717-eb6e-4d4a-93b7-ea18618cbea1)
