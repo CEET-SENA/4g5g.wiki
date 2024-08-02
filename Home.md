@@ -712,5 +712,6 @@ La configuracion de los ims_subscribers en la siguiente:
 ]
 ```
 
+Para ingresar a configurarlos se debe ingresar 
 
 
