@@ -423,7 +423,9 @@ KIC1       | 056C8B738C1BCECA4F3A9C722E65562B
 KID1       | 3F1D9A5FCEBB175644FDFDCBDE6B0E7C
 KIK1       | 4054195F4984B8DA0ABF5B62393F0435
 ```
+Oprimimos el botol + para empezar a configurar nuestro primer abonado
 
 ![Screenshot from 2024-08-02 09-14-14](https://github.com/user-attachments/assets/815fa66a-4b3f-43d2-9ab3-42dcafbbdaef)
+
 ![Screenshot from 2024-08-02 09-14-26](https://github.com/user-attachments/assets/0e53b496-0a87-460b-b9e9-f955855c8216)
 
