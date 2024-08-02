@@ -450,5 +450,267 @@ Hemos finalizado la configuracion de los abonados en open5GS.
 
 ![Screenshot from 2024-08-02 16-03-39](https://github.com/user-attachments/assets/3a51e1f8-3403-4317-af40-ea00d2e9e98e)
 
+La configuracion de los APNs son los siguientes
+```shell
+[
+  {
+    "apn": "internet",
+    "pgw_address": "string",
+    "charging_characteristics": "stri",
+    "apn_ambr_ul": 0,
+    "arp_priority": 0,
+    "arp_preemption_capability": true,
+    "charging_rule_list": "string",
+    "ip_version": 0,
+    "apn_id": 1,
+    "sgw_address": "string",
+    "apn_ambr_dl": 0,
+    "qci": 0,
+    "arp_preemption_vulnerability": true,
+    "last_modified": "2024-07-11T15:18:10Z"
+  },
+  {
+    "apn": "ims",
+    "pgw_address": "string",
+    "charging_characteristics": "stri",
+    "apn_ambr_ul": 0,
+    "arp_priority": 0,
+    "arp_preemption_capability": true,
+    "charging_rule_list": "string",
+    "ip_version": 0,
+    "apn_id": 2,
+    "sgw_address": "string",
+    "apn_ambr_dl": 0,
+    "qci": 0,
+    "arp_preemption_vulnerability": true,
+    "last_modified": "2024-07-11T15:22:54Z"
+  }
+]
+```
+La configuracion de los AUCs es la siguiente:
+```shell
+[
+  {
+    "iccid": "8988211000000543515",
+    "puk1": "string",
+    "misc2": "string",
+    "imsi": "001010000010001",
+    "puk2": "string",
+    "misc3": "string",
+    "auc_id": 1,
+    "batch_name": "string",
+    "misc4": "string",
+    "sim_vendor": "string",
+    "last_modified": "2024-08-02T16:46:13Z",
+    "esim": true,
+    "amf": "8000",
+    "lpa": "string",
+    "sqn": 6037,
+    "pin1": "string",
+    "misc1": "string",
+    "pin2": "string"
+  },
+  {
+    "iccid": "8988211000000543523",
+    "puk1": "string",
+    "misc2": "string",
+    "imsi": "001010000010002",
+    "puk2": "string",
+    "misc3": "string",
+    "auc_id": 2,
+    "batch_name": "string",
+    "misc4": "string",
+    "sim_vendor": "string",
+    "last_modified": "2024-07-11T15:35:00Z",
+    "esim": true,
+    "amf": "8000",
+    "lpa": "string",
+    "sqn": 0,
+    "pin1": "string",
+    "misc1": "string",
+    "pin2": "string"
+  },
+  {
+    "iccid": "8988211000000543507",
+    "puk1": "string",
+    "misc2": "string",
+    "imsi": "001010000010003",
+    "puk2": "string",
+    "misc3": "string",
+    "auc_id": 3,
+    "batch_name": "string",
+    "misc4": "string",
+    "sim_vendor": "string",
+    "last_modified": "2024-08-02T20:12:57Z",
+    "esim": true,
+    "amf": "8000",
+    "lpa": "string",
+    "sqn": 0,
+    "pin1": "string",
+    "misc1": "string",
+    "pin2": "string"
+  },
+  {
+    "iccid": "8988211000000543534",
+    "puk1": "string",
+    "misc2": "string",
+    "imsi": "001010000010004",
+    "puk2": "string",
+    "misc3": "string",
+    "auc_id": 4,
+    "batch_name": "string",
+    "misc4": "string",
+    "sim_vendor": "string",
+    "last_modified": "2024-08-02T17:31:48Z",
+    "esim": true,
+    "amf": "8000",
+    "lpa": "string",
+    "sqn": 0,
+    "pin1": "string",
+    "misc1": "string",
+    "pin2": "string"
+  }
+]
+```
+
+La configuracion de los subscribers es la siguiente:
+
+```shell
+[
+  {
+    "subscriber_id": 1,
+    "enabled": true,
+    "default_apn": 1,
+    "msisdn": "10001",
+    "ue_ambr_ul": 0,
+    "subscribed_rau_tau_timer": 0,
+    "serving_mme": "string",
+    "serving_mme_realm": "string",
+    "last_modified": "2024-07-11T15:58:54Z",
+    "auc_id": 1,
+    "imsi": "001010000010001",
+    "apn_list": "1,2",
+    "ue_ambr_dl": 0,
+    "nam": 0,
+    "serving_mme_timestamp": "2024-07-11 15:48:06",
+    "serving_mme_peer": "string"
+  },
+  {
+    "subscriber_id": 2,
+    "enabled": true,
+    "default_apn": 1,
+    "msisdn": "10002",
+    "ue_ambr_ul": 0,
+    "subscribed_rau_tau_timer": 0,
+    "serving_mme": "string",
+    "serving_mme_realm": "string",
+    "last_modified": "2024-07-11T17:34:16Z",
+    "auc_id": 2,
+    "imsi": "001010000010002",
+    "apn_list": "1,2",
+    "ue_ambr_dl": 0,
+    "nam": 0,
+    "serving_mme_timestamp": "2024-07-11 15:48:06",
+    "serving_mme_peer": "string"
+  },
+  {
+    "subscriber_id": 3,
+    "enabled": true,
+    "default_apn": 1,
+    "msisdn": "10003",
+    "ue_ambr_ul": 0,
+    "subscribed_rau_tau_timer": 0,
+    "serving_mme": null,
+    "serving_mme_realm": null,
+    "last_modified": "2024-08-02T17:43:08Z",
+    "auc_id": 3,
+    "imsi": "001010000010003",
+    "apn_list": "1,2",
+    "ue_ambr_dl": 0,
+    "nam": 0,
+    "serving_mme_timestamp": null,
+    "serving_mme_peer": null
+  },
+  {
+    "subscriber_id": 4,
+    "enabled": true,
+    "default_apn": 1,
+    "msisdn": "10004",
+    "ue_ambr_ul": 0,
+    "subscribed_rau_tau_timer": 0,
+    "serving_mme": null,
+    "serving_mme_realm": null,
+    "last_modified": "2024-08-02T17:43:33Z",
+    "auc_id": 4,
+    "imsi": "001010000010004",
+    "apn_list": "1,2",
+    "ue_ambr_dl": 0,
+    "nam": 0,
+    "serving_mme_timestamp": null,
+    "serving_mme_peer": null
+  }
+]
+
+```
+
+La configuracion de los ims_subscribers en la siguiente:
+
+```shell
+[
+  {
+    "msisdn": "10001",
+    "imsi": "001010000010001",
+    "sh_profile": "string",
+    "scscf_timestamp": "2024-08-02 16:46:14",
+    "scscf_peer": "scscf.ims.mnc001.mcc001.3gppnetwork.org;hss.ims.mnc001.mcc001.3gppnetwork.org",
+    "msisdn_list": "[10001]",
+    "ims_subscriber_id": 1,
+    "ifc_path": "default_ifc.xml",
+    "scscf": "sip:scscf.ims.mnc001.mcc001.3gppnetwork.org:6060",
+    "scscf_realm": "ims.mnc001.mcc001.3gppnetwork.org",
+    "last_modified": "2024-08-02T15:25:09Z"
+  },
+  {
+    "msisdn": "10002",
+    "imsi": "001010000010002",
+    "sh_profile": "string",
+    "scscf_timestamp": "2024-08-02 15:06:04",
+    "scscf_peer": "scscf.ims.mnc001.mcc001.3gppnetwork.org;hss.ims.mnc001.mcc001.3gppnetwork.org",
+    "msisdn_list": "[10002]",
+    "ims_subscriber_id": 2,
+    "ifc_path": "default_ifc.xml",
+    "scscf": "sip:scscf.ims.mnc001.mcc001.3gppnetwork.org:6060",
+    "scscf_realm": "ims.mnc001.mcc001.3gppnetwork.org",
+    "last_modified": "2024-08-02T15:27:34Z"
+  },
+  {
+    "msisdn": "10003",
+    "imsi": "001010000010003",
+    "sh_profile": "string",
+    "scscf_timestamp": "2024-08-02 15:06:04",
+    "scscf_peer": "scscf.ims.mnc001.mcc001.3gppnetwork.org;hss.ims.mnc001.mcc001.3gppnetwork.org",
+    "msisdn_list": "[10003]",
+    "ims_subscriber_id": 3,
+    "ifc_path": "default_ifc.xml",
+    "scscf": "sip:scscf.ims.mnc001.mcc001.3gppnetwork.org:6060",
+    "scscf_realm": "ims.mnc001.mcc001.3gppnetwork.org",
+    "last_modified": "2024-08-02T17:35:45Z"
+  },
+  {
+    "msisdn": "10004",
+    "imsi": "001010000010004",
+    "sh_profile": "string",
+    "scscf_timestamp": "2024-08-02 15:06:04",
+    "scscf_peer": "scscf.ims.mnc001.mcc001.3gppnetwork.org;hss.ims.mnc001.mcc001.3gppnetwork.org",
+    "msisdn_list": "[10004]",
+    "ims_subscriber_id": 4,
+    "ifc_path": "default_ifc.xml",
+    "scscf": "sip:scscf.ims.mnc001.mcc001.3gppnetwork.org:6060",
+    "scscf_realm": "ims.mnc001.mcc001.3gppnetwork.org",
+    "last_modified": "2024-08-02T17:35:29Z"
+  }
+]
+```
+
 
 
