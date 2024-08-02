@@ -18,6 +18,7 @@
 
 # 1. Instalacion de 
 
+```shell
 lfarizav@4g5g:~/docker_open5gs/base$ docker build --no-cache --force-rm -t docker_open5gs .
 [+] Building 175.2s (23/23) FINISHED                                                                                                                                     docker:default
  => [internal] load build definition from Dockerfile                                                                                                                               0.0s
@@ -56,6 +57,11 @@ lfarizav@4g5g:~/docker_open5gs/base$ docker build --no-cache --force-rm -t docke
  => => exporting layers                                                                                                                                                            1.3s
  => => writing image sha256:49a19d25a84fbb0942150cb996ca1630f7aac2fb2ad82b9c4c27eadaa949a196                                                                                       0.0s
  => => naming to docker.io/library/docker_open5gs                                                                                                                                  0.0s
+
+```
+# 3.  Instalacion Kamailio IMS
+
+```shell
 lfarizav@4g5g:~/docker_open5gs/base$ cd ../ims_base
 docker build --no-cache --force-rm -t docker_kamailio .
 [+] Building 164.1s (12/12) FINISHED                                                                                                                                     docker:default
@@ -77,6 +83,12 @@ docker build --no-cache --force-rm -t docker_kamailio .
  => => exporting layers                                                                                                                                                            5.0s 
  => => writing image sha256:2a883319f8a89c4e29e9b6c8e84e4ca1c2d50129cc6eb9d5dbb5da7e1b029c09                                                                                       0.0s 
  => => naming to docker.io/library/docker_kamailio                                                                                                                                 0.0s 
+
+```
+
+#2. Instalacion de srsRAN
+
+```shell
 lfarizav@4g5g:~/docker_open5gs/ims_base$ cd ../srslte
 docker build --no-cache --force-rm -t docker_srslte .
 [+] Building 459.6s (9/9) FINISHED                                                                                                                                       docker:default
@@ -94,6 +106,11 @@ docker build --no-cache --force-rm -t docker_srslte .
  => => exporting layers                                                                                                                                                            5.9s 
  => => writing image sha256:dfc3dc0bf76f30a913609bf048c3810e7533cdbfabd6b5d97d81a522e01d84fc                                                                                       0.0s 
  => => naming to docker.io/library/docker_srslte                                                                                                                                   0.0s 
+
+```
+# 3. Variables de entorno
+
+```shell
 lfarizav@4g5g:~/docker_open5gs/srslte$ cd ..                                                                                                                                            
 set -a
 source .env
@@ -114,6 +131,11 @@ Setting cpu: 8
 Setting cpu: 9
 Setting cpu: 10
 Setting cpu: 11
+
+```
+# 4. Desplegar red
+
+```shell
 lfarizav@4g5g:~/docker_open5gs$ docker compose -f 4g-volte-deploy.yaml up -d
 WARN[0000] /home/lfarizav/docker_open5gs/4g-volte-deploy.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
 [+] Running 28/28
@@ -260,3 +282,5 @@ WARN[0000] /home/lfarizav/docker_open5gs/4g-volte-deploy.yaml: the attribute `ve
  ✔ Container scscf                 Started                                                                                                                                         1.2s 
  ✔ Container mme                   Started                                                                                                                                         1.4s 
  ✔ Container pcscf                 Started  
+
+```
