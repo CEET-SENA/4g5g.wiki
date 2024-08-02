@@ -789,4 +789,9 @@ Disconnecting rnti=0x48.
 User 0x4b connected
 User 0x4b connected
 ```
+Finalmente, revisamos nuestro telefono celular con la tarjeta SIM programada y la conectividad se observa en las siguientes imagenes.
+
+![Screenshot_20240802_164428_Call settings](https://github.com/user-attachments/assets/b6cf4e10-a8a2-4b8f-a407-fa87a5bceceb)
+![Screenshot_20240802_164324_Call settings](https://github.com/user-attachments/assets/a6e56223-accb-4ac3-b93d-1174e799f73a)
+
 
