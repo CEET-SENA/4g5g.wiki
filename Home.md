@@ -734,3 +734,5 @@ y por ultimo configuracion de ims_subscribers:
 ![Screenshot from 2024-08-02 16-16-45](https://github.com/user-attachments/assets/d58a5653-9e35-4f7c-9c04-337dda8074e6)
 ![Screenshot from 2024-08-02 16-16-54](https://github.com/user-attachments/assets/0afd9743-ab2d-4fcc-afcb-0c18b58746fe)
 
+# 13. Hemos configurado y desplegado todo lo necesario, ahora es tiempo de lanzar la estacion base 4G utilizando el ejecutable srsenb en la consola del contenedor srslte.
+
