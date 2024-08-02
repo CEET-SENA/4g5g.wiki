@@ -715,3 +715,12 @@ La configuracion de los ims_subscribers en la siguiente:
 Para ingresar a configurarlos se debe ingresar 
 
 
+![Screenshot from 2024-08-02 16-05-30](https://github.com/user-attachments/assets/e07d59f9-dabb-45b2-b787-c35be87214b1)
+![Screenshot from 2024-08-02 16-15-42](https://github.com/user-attachments/assets/cc7ad27b-a9f5-4ca1-afcd-1286284ca63f)
+![Screenshot from 2024-08-02 16-15-59](https://github.com/user-attachments/assets/32f5d881-d617-4bf6-9828-d46ac1e94060)
+![Screenshot from 2024-08-02 16-16-08](https://github.com/user-attachments/assets/ce09f886-352f-4bbb-bbb4-11b21553c83e)
+![Screenshot from 2024-08-02 16-16-22](https://github.com/user-attachments/assets/11f4bed5-cea1-4a63-b36a-3cc8de42950b)
+![Screenshot from 2024-08-02 16-16-34](https://github.com/user-attachments/assets/01b83254-0656-4bc5-b924-61ff94fdade4)
+![Screenshot from 2024-08-02 16-16-45](https://github.com/user-attachments/assets/d58a5653-9e35-4f7c-9c04-337dda8074e6)
+![Screenshot from 2024-08-02 16-16-54](https://github.com/user-attachments/assets/0afd9743-ab2d-4fcc-afcb-0c18b58746fe)
+
