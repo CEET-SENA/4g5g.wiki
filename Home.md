@@ -348,7 +348,7 @@ Contrasena=portainer.io
 Luego damos click en live connect,
 ![Screenshot from 2024-08-02 09-04-15](https://github.com/user-attachments/assets/23aee66f-f945-4334-b3a9-d83db4b4a2bb)
 
-Revisamos las imagenes.
+Revisamos en el dashboard la configuracion del despliegue, ofreciendo informacion general del numero de imagenes, contenedores y volumenes.
 ![Screenshot from 2024-08-02 09-04-33](https://github.com/user-attachments/assets/9abcbf67-683d-44a7-89a2-35f656686187)
 
 Revisamos los contenedores
