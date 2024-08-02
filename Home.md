@@ -17,7 +17,7 @@
 # Descripción
 El siguiente tutorial explica los pasos necesarios para realizar la instalacion del software para el despliegue de una red celular 4G o 5G utilizando software de proposito general o mediante el uso de estaciones base como Baicells. Es muy importante que el investigador dedique una maquina con al menos 30 GB de disco duro. Mejores desempenos se logran utilizando discos M.2.
 
-1. Instalacion de docker:
+# 1. Instalacion de docker:
 ```shell
 sudo apt update
 sudo apt install apt-transport-https ca-certificates curl software-properties-common -y
