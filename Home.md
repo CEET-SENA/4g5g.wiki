@@ -153,7 +153,7 @@ wlp3s0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         device interrupt 18 
 ```
 En este caso DOCKER_HOST_IP=192.168.10.4
-
+Ahora si es tiempo de correr los siguientes comandos necesarios para correr el software de los contenedores desplegados
 ```shell
 lfarizav@4g5g:~/docker_open5gs/srslte$ cd ..                                                                                                                                            
 set -a
