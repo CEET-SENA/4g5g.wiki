@@ -364,9 +364,19 @@ Ingresamos a la consola del contenedor srsenb
  
 ![Screenshot from 2024-08-02 09-11-34](https://github.com/user-attachments/assets/76d20518-3bc4-4845-a9cb-18f9b4c02cdf)
 
-Damos click en aceptar
+Damos click en connect para interactuar con srsRAN. Si queremos correr la estacion base usando la USRP, podemos ejecutar:
+```shell
+srsenb
+```
 
 ![Screenshot from 2024-08-02 09-11-50](https://github.com/user-attachments/assets/e5115717-eb6e-4d4a-93b7-ea18618cbea1)
+
+# 11. Configuracion de los abonados para servicios de datos, IMS y SMS
+En este punto ingresamos en navegador y escribimos lo siguiete: 192.168.10.4:9999
+```shell
+Usuario=admin
+Contrasena=1423
+```
 ![Screenshot from 2024-08-02 09-13-56](https://github.com/user-attachments/assets/b73374c7-5588-4629-b386-0303d307eda3)
 ![Screenshot from 2024-08-02 09-14-14](https://github.com/user-attachments/assets/815fa66a-4b3f-43d2-9ab3-42dcafbbdaef)
 ![Screenshot from 2024-08-02 09-14-26](https://github.com/user-attachments/assets/0e53b496-0a87-460b-b9e9-f955855c8216)
