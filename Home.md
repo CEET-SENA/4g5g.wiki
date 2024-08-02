@@ -15,10 +15,10 @@
 # Author
 **Luis Felipe Ariza Vesga** (larizav@sena.edu.co)
 # Descripción
-# 1. Instalacion de docker
 El siguiente tutorial explica los pasos necesarios para realizar la instalacion del software para el despliegue de una red celular 4G o 5G utilizando software de proposito general o mediante el uso de estaciones base como Baicells. Es muy importante que el investigador dedique una maquina con al menos 30 GB de disco duro. Mejores desempenos se logran utilizando discos M.2.
+
+1. Instalacion de docker:
 ```shell
-1. Instalar docker:
 sudo apt update
 sudo apt install apt-transport-https ca-certificates curl software-properties-common -y
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
@@ -28,7 +28,7 @@ sudo apt update
 sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
 ```
-# 1. Instalacion de docker compose
+# 2. Instalacion de docker compose
 
 ```shell
 sudo curl -L "https://github.com/docker/compose/releases/download/1.26.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
