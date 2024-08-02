@@ -342,7 +342,7 @@ Para ello ingresaremos en el navegador lo siguiente: 192.168.10.4:9443.
 ```shell
 El usuario=admin
 contrasena=portainer.io
-```shell
+```
 ![image](https://github.com/user-attachments/assets/33ca46d6-63ae-4619-b6b6-3a75b75f17fe)
 
 ![Screenshot from 2024-08-02 09-04-15](https://github.com/user-attachments/assets/23aee66f-f945-4334-b3a9-d83db4b4a2bb)
