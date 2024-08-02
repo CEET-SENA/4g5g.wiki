@@ -360,8 +360,12 @@ Revisamos los contenedores del despliegue
 
 ![Screenshot from 2024-08-02 09-05-07](https://github.com/user-attachments/assets/f3318015-05ac-4015-a9e0-f310d3031fac)
 
-Revisamos 
+Ingresamos a la consola del contenedor srsenb
+ 
 ![Screenshot from 2024-08-02 09-11-34](https://github.com/user-attachments/assets/76d20518-3bc4-4845-a9cb-18f9b4c02cdf)
+
+Damos click en aceptar
+
 ![Screenshot from 2024-08-02 09-11-50](https://github.com/user-attachments/assets/e5115717-eb6e-4d4a-93b7-ea18618cbea1)
 ![Screenshot from 2024-08-02 09-13-56](https://github.com/user-attachments/assets/b73374c7-5588-4629-b386-0303d307eda3)
 ![Screenshot from 2024-08-02 09-14-14](https://github.com/user-attachments/assets/815fa66a-4b3f-43d2-9ab3-42dcafbbdaef)
