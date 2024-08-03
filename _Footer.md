@@ -1,1 +1,1 @@
-Hecho con amor por mi y el CEET
+Hecho con amor en el CEET
